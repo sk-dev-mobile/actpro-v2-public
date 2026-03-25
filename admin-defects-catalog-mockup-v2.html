@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АктПро — Каталог проверок</title>
+  <style>
+    :root {
+      --bg: #f0f2f5;
+      --card: #ffffff;
+      --sidebar-bg: #fafbfc;
+      --line: #e4e7ec;
+      --line-light: #f0f2f5;
+      --text: #111827;
+      --text-secondary: #6b7280;
+      --text-tertiary: #9ca3af;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --primary-hover: #1d4ed8;
+      --success: #059669;
+      --success-light: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --danger-border: #fecaca;
+      --warning-light: #fffbeb;
+      --warning-border: #fde68a;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+      --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md: 0 4px 6px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.04);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,.08), 0 4px 6px rgba(0,0,0,.04);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-xs: 6px;
+      --transition: 150ms ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === App Shell === */
+    .app-header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      height: 100%;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 16px;
+      border: none;
+      background: none;
+      color: var(--text-secondary);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover { color: var(--text); }
+
+    .nav-tab.active {
+      color: var(--primary);
+    }
+
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 8px;
+      right: 8px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .nav-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* === Layout === */
+    .screen {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      min-height: calc(100vh - 56px);
+    }
+
+    .screen.hidden { display: none; }
+
+    /* === Sidebar === */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-add {
+      width: 32px;
+      height: 32px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all var(--transition);
+    }
+
+    .sidebar-add:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--card);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+    }
+
+    .search-box input::placeholder { color: var(--text-tertiary); }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .sidebar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      max-height: calc(100vh - 200px);
+      padding-right: 4px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .sidebar-item:hover {
+      background: var(--sidebar-bg);
+      border-color: var(--line);
+    }
+
+    .sidebar-item.active {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .sidebar-item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      background: var(--line-light);
+      color: var(--text-secondary);
+    }
+
+    .sidebar-item.active .sidebar-item-icon {
+      background: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .sidebar-item-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sidebar-item-name {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 13px;
+    }
+
+    .sidebar-item-meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .sidebar-item.active .sidebar-item-name { color: var(--primary); }
+
+    .sidebar-item-delete {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: var(--radius-xs);
+      background: transparent;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all var(--transition);
+    }
+
+    .sidebar-item:hover .sidebar-item-delete { display: flex; }
+    .sidebar-item-delete:hover { background: var(--danger-light); color: var(--danger); }
+
+    /* === Main Panel === */
+    .main-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .panel-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* === Buttons === */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--sidebar-bg); border-color: #d1d5db; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-light);
+    }
+
+    .btn-danger:hover { background: #fee2e2; }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .btn-ghost:hover { background: var(--line-light); }
+
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xs);
+      background: var(--card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover { background: var(--line-light); color: var(--text); }
+    .icon-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .icon-btn.danger:hover { background: var(--danger-light); color: var(--danger); border-color: var(--danger-border); }
+
+    /* === Form fields === */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font: inherit;
+      color: var(--text);
+      background: var(--card);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+    }
+
+    textarea.field-input { min-height: 72px; resize: vertical; }
+
+    /* === Empty State === */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--line-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .empty-state-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--text-tertiary);
+    }
+
+    .empty-state-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .empty-state-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 280px;
+      line-height: 1.5;
+    }
+
+    /* === Check Cards === */
+    .checks-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .check-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      transition: all var(--transition);
+      overflow: hidden;
+    }
+
+    .check-card:hover { border-color: #d1d5db; }
+    .check-card.dragging { opacity: .5; border-color: var(--primary); }
+    .check-card.drop-target { border-color: var(--primary); background: var(--primary-light); }
+
+    .check-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-card.open .check-card-header {
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .drag-handle {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+      cursor: grab;
+      flex-shrink: 0;
+      border-radius: 4px;
+      transition: color var(--transition);
+    }
+
+    .drag-handle:hover { color: var(--text-secondary); }
+
+    .drag-handle svg { width: 16px; height: 16px; }
+
+    .check-order {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--line-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .check-name {
+      flex: 1;
+      font-weight: 500;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .check-expand {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .check-card.open .check-expand { transform: rotate(180deg); }
+
+    .check-card-body {
+      display: none;
+      padding: 12px;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .check-card.open .check-card-body { display: flex; }
+
+    .check-card-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* === Finish Type Table (Rooms) === */
+    .finish-table {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .finish-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      border-bottom: 1px solid var(--line-light);
+      min-height: 52px;
+    }
+
+    .finish-row:last-child { border-bottom: 0; }
+
+    .finish-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      font-weight: 500;
+      font-size: 13px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--line-light);
+      color: var(--text-secondary);
+    }
+
+    .finish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      align-items: center;
+      align-content: center;
+    }
+
+    .set-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--transition);
+      background: var(--card);
+      color: var(--text-secondary);
+    }
+
+    .set-chip:hover { border-color: #d1d5db; background: var(--sidebar-bg); }
+
+    .set-chip.active {
+      border-color: var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .set-chip.active:hover {
+      background: #dbeafe;
+    }
+
+    .set-chip.active.draggable { cursor: grab; }
+    .set-chip.dragging { opacity: .5; }
+    .set-chip.drop-target { background: #dbeafe; border-color: var(--primary); }
+
+    .set-chip-drag {
+      width: 12px;
+      height: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-border);
+      font-size: 10px;
+    }
+
+    /* === Checks Preview (inline expandable) === */
+    .finish-row-wrap {
+      border-bottom: 1px solid var(--line-light);
+    }
+    .finish-row-wrap:last-child { border-bottom: 0; }
+
+    .finish-preview {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 0 14px 12px;
+      background: var(--sidebar-bg);
+    }
+
+    .finish-row-wrap.preview-open .finish-preview { display: block; }
+
+    .finish-preview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xs);
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .finish-preview-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      padding: 3px 0;
+    }
+
+    .finish-preview-item::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .finish-preview-doc {
+      color: var(--text-tertiary);
+      font-size: 11px;
+    }
+
+    .finish-toggle-preview {
+      border: none;
+      background: none;
+      color: var(--primary);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .finish-toggle-preview:hover { text-decoration: underline; }
+
+    .finish-count {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      background: var(--line-light);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-weight: 500;
+    }
+
+    .finish-row-inner {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      min-height: 52px;
+      align-items: center;
+    }
+
+    .finish-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 12px;
+    }
+
+    /* === Standard Room Cards === */
+    .std-rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .std-room-card {
+      border: 2px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      user-select: none;
+      position: relative;
+    }
+
+    .std-room-card:hover { border-color: #d1d5db; box-shadow: var(--shadow); }
+
+    .std-room-card.included {
+      border-color: var(--primary-border);
+      background: var(--primary-light);
+    }
+
+    .std-room-card.included:hover {
+      border-color: var(--primary);
+    }
+
+    .std-room-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .std-room-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .std-room-card.included .std-room-name { color: var(--primary); }
+
+    .std-room-toggle {
+      width: 40px;
+      height: 22px;
+      border-radius: 11px;
+      border: none;
+      background: var(--line);
+      position: relative;
+      cursor: pointer;
+      transition: background var(--transition);
+      flex-shrink: 0;
+    }
+
+    .std-room-toggle::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      top: 2px;
+      left: 2px;
+      transition: transform var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .std-room-card.included .std-room-toggle {
+      background: var(--primary);
+    }
+
+    .std-room-card.included .std-room-toggle::after {
+      transform: translateX(18px);
+    }
+
+    .std-room-sets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .std-room-set-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--line-light);
+      color: var(--text-secondary);
+    }
+
+    .std-room-card.included .std-room-set-tag {
+      background: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .std-room-finish-info {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .std-room-card.included .std-room-finish-info { color: var(--primary); }
+
+    /* === Section title in editor === */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 4px;
+    }
+
+    /* === Toast === */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn .25s ease, toastOut .25s ease 2.2s forwards;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-success { background: var(--success); color: #fff; }
+    .toast-error { background: var(--danger); color: #fff; }
+
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(-5px); } }
+
+    /* === Misc === */
+    .divider { height: 1px; background: var(--line-light); }
+    .hidden { display: none !important; }
+    .gap-8 { gap: 8px; }
+    .gap-12 { gap: 12px; }
+    .gap-16 { gap: 16px; }
+    .flex-col { display: flex; flex-direction: column; }
+    .flex-row { display: flex; align-items: center; }
+    .flex-1 { flex: 1; }
+    .text-secondary { color: var(--text-secondary); }
+    .text-sm { font-size: 13px; }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--sidebar-bg);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-sm);
+    }
+
+    .meta-bar .field { flex: 1; }
+    .meta-bar .field-input { background: #fff; }
+
+    .add-check-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      border: 2px dashed var(--line);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      width: 100%;
+    }
+
+    .add-check-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Scrollbar */
+    .sidebar-list::-webkit-scrollbar,
+    .finish-preview-list::-webkit-scrollbar { width: 5px; }
+    .sidebar-list::-webkit-scrollbar-track,
+    .finish-preview-list::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-list::-webkit-scrollbar-thumb,
+    .finish-preview-list::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .screen { grid-template-columns: 1fr; }
+      .finish-row-inner { grid-template-columns: 1fr; }
+      .std-rooms-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG Icons (hidden) -->
+  <svg style="display:none">
+    <symbol id="ico-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+    </symbol>
+    <symbol id="ico-room" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+    </symbol>
+    <symbol id="ico-standard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 3l-4 4-4-4"/>
+    </symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </symbol>
+    <symbol id="ico-grip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/>
+    </symbol>
+    <symbol id="ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </symbol>
+    <symbol id="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+    </symbol>
+    <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+    </symbol>
+    <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="ico-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+    </symbol>
+  </svg>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo">АктПро</div>
+    <nav class="nav-tabs">
+      <button id="tabSets" class="nav-tab active" type="button">
+        <svg><use href="#ico-checks"/></svg> Наборы проверок
+      </button>
+      <button id="tabRooms" class="nav-tab" type="button">
+        <svg><use href="#ico-room"/></svg> Помещения
+      </button>
+      <button id="tabStandards" class="nav-tab" type="button">
+        <svg><use href="#ico-standard"/></svg> Стандарты
+      </button>
+    </nav>
+  </header>
+
+  <!-- === Screen: Наборы проверок === -->
+  <section id="screenSets" class="screen">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Наборы</span>
+        <button id="addSetBtn" class="sidebar-add" type="button" title="Добавить набор">+</button>
+      </div>
+      <div class="search-box">
+        <svg><use href="#ico-search"/></svg>
+        <input id="searchSets" type="text" placeholder="Поиск наборов..." />
+      </div>
+      <div id="setsList" class="sidebar-list"></div>
+    </aside>
+    <main class="main-panel">
+      <div id="setEditorWrap"></div>
+    </main>
+  </section>
+
+  <!-- === Screen: Помещения === -->
+  <section id="screenRooms" class="screen hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Помещения</span>
+        <button id="addRoomBtn" class="sidebar-add" type="button" title="Добавить помещение">+</button>
+      </div>
+      <div class="search-box">
+        <svg><use href="#ico-search"/></svg>
+        <input id="searchRooms" type="text" placeholder="Поиск помещений..." />
+      </div>
+      <div id="roomsList" class="sidebar-list"></div>
+    </aside>
+    <main class="main-panel">
+      <div id="roomEditorWrap"></div>
+    </main>
+  </section>
+
+  <!-- === Screen: Стандарты === -->
+  <section id="screenStandards" class="screen hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Стандарты</span>
+        <button id="addStandardBtn" class="sidebar-add" type="button" title="Добавить стандарт">+</button>
+      </div>
+      <div id="standardsList" class="sidebar-list"></div>
+    </aside>
+    <main class="main-panel">
+      <div id="standardEditorWrap"></div>
+    </main>
+  </section>
+
+  <!-- Toast container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    /* ========== State ========== */
+    const state = {
+      finishTypes: ["Черновая", "Предчистовая", "Чистовая"],
+      standards: [
+        { id: "std_pik_comfort", name: "ПИК комфорт", roomIds: ["r1", "r2", "r3"] },
+        { id: "std_samolet_standard", name: "Самолет стандарт", roomIds: ["r1", "r3"] }
+      ],
+      checkSets: [
+        {
+          id: "set_engineering_base", name: "Базовый инженерный",
+          checks: [
+            { id: "c_eng_power", shortTitle: "Нет электроснабжения", fullTitle: "Отсутствует электроснабжение в помещении", normativeDocs: "СП 256.1325800.2016" },
+            { id: "c_eng_water", shortTitle: "Нет водоснабжения", fullTitle: "Отсутствует водоснабжение в помещении", normativeDocs: "СП 30.13330.2020" },
+            { id: "c_eng_vent", shortTitle: "Проблема вентиляции", fullTitle: "Нарушена работа системы вентиляции", normativeDocs: "СП 60.13330.2020" }
+          ]
+        },
+        {
+          id: "set_ceiling_raw", name: "Потолок без отделки",
+          checks: [
+            { id: "c_ceil_raw_crack", shortTitle: "Трещины на плите", fullTitle: "Выявлены трещины на плите перекрытия потолка", normativeDocs: "СП 70.13330.2012" },
+            { id: "c_ceil_raw_drop", shortTitle: "Следы протечки", fullTitle: "Обнаружены следы протечки на поверхности потолка", normativeDocs: "СП 71.13330.2017" }
+          ]
+        },
+        {
+          id: "set_ceiling_stretch", name: "Потолок натяжной",
+          checks: [
+            { id: "c_ceil_stretch_sag", shortTitle: "Провисание полотна", fullTitle: "Обнаружено провисание полотна натяжного потолка", normativeDocs: "ТУ производителя" },
+            { id: "c_ceil_stretch_gap", shortTitle: "Щели у профиля", fullTitle: "Выявлены щели между полотном и пристенным профилем", normativeDocs: "ТУ производителя" }
+          ]
+        },
+        {
+          id: "set_walls_tile", name: "Стены с плиткой",
+          checks: [
+            { id: "c_walls_tile_joint", shortTitle: "Неровные швы", fullTitle: "Выявлена неравномерность межплиточных швов", normativeDocs: "СП 71.13330.2017" },
+            { id: "c_walls_tile_chip", shortTitle: "Скол плитки", fullTitle: "Обнаружены сколы на керамической плитке", normativeDocs: "ГОСТ 6141-91" }
+          ]
+        },
+        {
+          id: "set_walls_plain", name: "Стены без отделки",
+          checks: [
+            { id: "c_walls_plain_crack", shortTitle: "Трещины на стенах", fullTitle: "Обнаружены трещины на поверхности стен", normativeDocs: "СП 70.13330.2012" },
+            { id: "c_walls_plain_dev", shortTitle: "Отклонение плоскости", fullTitle: "Отклонение поверхности стены от вертикали/плоскости", normativeDocs: "СП 71.13330.2017" }
+          ]
+        },
+        {
+          id: "set_window", name: "Окно",
+          checks: [
+            { id: "c_window_seal", shortTitle: "Нарушено примыкание", fullTitle: "Нарушено примыкание оконного блока к проему", normativeDocs: "ГОСТ 30971-2012" },
+            { id: "c_window_sash", shortTitle: "Не работает створка", fullTitle: "Створка окна не открывается/закрывается корректно", normativeDocs: "ГОСТ 23166-99" }
+          ]
+        },
+        {
+          id: "set_door_inner", name: "Дверь межкомнатная",
+          checks: [
+            { id: "c_door_inner_gap", shortTitle: "Перекос двери", fullTitle: "Выявлен перекос дверного полотна межкомнатной двери", normativeDocs: "ГОСТ 475-2016" }
+          ]
+        },
+        {
+          id: "set_floor_none", name: "Пол без покрытия",
+          checks: [
+            { id: "c_floor_none_level", shortTitle: "Перепад стяжки", fullTitle: "Выявлен перепад уровня стяжки пола", normativeDocs: "СП 29.13330.2011" }
+          ]
+        },
+        {
+          id: "set_floor_laminate", name: "Пол ламинат",
+          checks: [
+            { id: "c_floor_laminate_gap", shortTitle: "Щели в стыках", fullTitle: "Обнаружены щели в стыках ламинированного покрытия", normativeDocs: "Инструкция производителя" }
+          ]
+        },
+        {
+          id: "set_water_supply", name: "Водоснабжение",
+          checks: [
+            { id: "c_water_pressure", shortTitle: "Нет давления", fullTitle: "Отсутствует требуемое давление в системе водоснабжения", normativeDocs: "СП 30.13330.2020" }
+          ]
+        },
+        {
+          id: "set_electric", name: "Электрика",
+          checks: [
+            { id: "c_electric_socket", shortTitle: "Не работает розетка", fullTitle: "Розетка не функционирует при проверке под нагрузкой", normativeDocs: "ПУЭ, ГОСТ Р 50571" }
+          ]
+        },
+        {
+          id: "set_general_defects", name: "Общие недостатки",
+          checks: [
+            { id: "c_general_marking", shortTitle: "Отсутствует маркировка", fullTitle: "Отсутствует обязательная маркировка инженерных узлов", normativeDocs: "Проектная документация" }
+          ]
+        }
+      ],
+      rooms: [
+        { id: "r1", name: "Комната", setByFinish: { "Черновая": ["set_engineering_base", "set_walls_plain", "set_floor_none"], "Предчистовая": ["set_engineering_base", "set_walls_plain", "set_window"], "Чистовая": ["set_engineering_base", "set_floor_laminate", "set_general_defects"] } },
+        { id: "r2", name: "Кухня", setByFinish: { "Черновая": ["set_engineering_base", "set_walls_plain", "set_floor_none"], "Предчистовая": ["set_engineering_base", "set_walls_tile", "set_water_supply"], "Чистовая": ["set_engineering_base", "set_walls_tile", "set_electric"] } },
+        { id: "r3", name: "Санузел", setByFinish: { "Черновая": ["set_engineering_base", "set_floor_none"], "Предчистовая": ["set_engineering_base", "set_walls_tile", "set_water_supply"], "Чистовая": ["set_engineering_base", "set_walls_tile", "set_water_supply"] } }
+      ],
+      selectedSetId: "set_engineering_base",
+      selectedRoomId: "r1",
+      selectedStandardId: "std_pik_comfort",
+      openChecks: new Set(),
+      searchSets: "",
+      searchRooms: ""
+    };
+
+    /* ========== Helpers ========== */
+    function genId(p) { return p + Math.random().toString(36).slice(2, 7); }
+    function esc(v) { return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function getSet(id) { return state.checkSets.find(s => s.id === id) || null; }
+    function getRoom(id) { return state.rooms.find(r => r.id === id) || null; }
+    function getStandard(id) { return state.standards.find(s => s.id === id) || null; }
+
+    function normalizeSetByFinish(input) {
+      const r = {};
+      state.finishTypes.forEach(f => { r[f] = Array.from(new Set((input?.[f]||[]).filter(id => !!getSet(id)))); });
+      return r;
+    }
+
+    function toast(msg, type = "success") {
+      const el = document.createElement("div");
+      el.className = `toast toast-${type}`;
+      el.innerHTML = type === "success" ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> ${esc(msg)}` : esc(msg);
+      document.getElementById("toastContainer").appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    function countChecksForFinish(room, finish) {
+      const ids = room.setByFinish[finish] || [];
+      const unique = new Map();
+      ids.forEach(id => { const s = getSet(id); if (s) s.checks.forEach(c => unique.set(c.id, c)); });
+      return unique.size;
+    }
+
+    /* ========== Refs ========== */
+    const $ = id => document.getElementById(id);
+
+    let dragCheckId = null;
+    let dragChipSetId = null;
+    let dragChipFinish = null;
+
+    /* ========== Tabs ========== */
+    function openTab(name) {
+      ["Sets","Rooms","Standards"].forEach(n => {
+        $("tab" + n).classList.toggle("active", n.toLowerCase() === name);
+        $("screen" + n).classList.toggle("hidden", n.toLowerCase() !== name);
+      });
+    }
+
+    $("tabSets").onclick = () => openTab("sets");
+    $("tabRooms").onclick = () => openTab("rooms");
+    $("tabStandards").onclick = () => openTab("standards");
+
+    /* ========== Sets ========== */
+    function renderSetsList() {
+      const list = $("setsList");
+      list.innerHTML = "";
+      const q = state.searchSets.toLowerCase();
+      const filtered = state.checkSets.filter(s => !q || s.name.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-tertiary);font-size:13px">${q ? "Ничего не найдено" : "Нет наборов"}</div>`;
+        return;
+      }
+
+      filtered.forEach(set => {
+        const el = document.createElement("div");
+        el.className = "sidebar-item" + (set.id === state.selectedSetId ? " active" : "");
+        el.innerHTML = `
+          <div class="sidebar-item-icon"><svg width="18" height="18"><use href="#ico-checks"/></svg></div>
+          <div class="sidebar-item-content">
+            <div class="sidebar-item-name">${esc(set.name)}</div>
+            <div class="sidebar-item-meta">${set.checks.length} проверок</div>
+          </div>
+          <button type="button" class="sidebar-item-delete" title="Удалить набор">&times;</button>
+        `;
+        el.onclick = (e) => {
+          if (e.target.closest(".sidebar-item-delete")) return;
+          state.selectedSetId = set.id;
+          state.openChecks.clear();
+          renderSetsList();
+          renderSetEditor();
+        };
+        el.querySelector(".sidebar-item-delete").onclick = () => {
+          if (!confirm(`Удалить набор "${set.name}"?`)) return;
+          state.checkSets = state.checkSets.filter(s => s.id !== set.id);
+          state.rooms.forEach(r => {
+            state.finishTypes.forEach(f => { r.setByFinish[f] = (r.setByFinish[f]||[]).filter(id => id !== set.id); });
+          });
+          if (state.selectedSetId === set.id) state.selectedSetId = state.checkSets[0]?.id || null;
+          renderSetsList(); renderSetEditor(); renderRoomEditor();
+          toast("Набор удалён");
+        };
+        list.appendChild(el);
+      });
+    }
+
+    function renderSetEditor() {
+      const wrap = $("setEditorWrap");
+      const set = getSet(state.selectedSetId);
+
+      if (!set) {
+        wrap.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon"><svg><use href="#ico-checks"/></svg></div>
+            <div class="empty-state-title">Выберите набор проверок</div>
+            <div class="empty-state-text">Выберите набор из списка слева или создайте новый, чтобы начать редактирование</div>
+          </div>
+        `;
+        return;
+      }
+
+      const checksHtml = set.checks.map((check, i) => {
+        const isOpen = state.openChecks.has(check.id);
+        return `
+        <div class="check-card ${isOpen ? "open" : ""}" draggable="true" data-check-id="${check.id}">
+          <div class="check-card-header" data-toggle-check="${check.id}">
+            <div class="drag-handle" title="Перетащить"><svg><use href="#ico-grip"/></svg></div>
+            <span class="check-order">${i + 1}</span>
+            <span class="check-name">${esc(check.shortTitle || "Новая проверка")}</span>
+            <div class="check-card-actions">
+              <button type="button" class="icon-btn btn-sm" title="Вверх" data-up="${check.id}" ${i === 0 ? "disabled" : ""}>&#8593;</button>
+              <button type="button" class="icon-btn btn-sm" title="Вниз" data-down="${check.id}" ${i === set.checks.length - 1 ? "disabled" : ""}>&#8595;</button>
+              <button type="button" class="icon-btn btn-sm danger" title="Удалить" data-del="${check.id}">&times;</button>
+            </div>
+            <div class="check-expand"><svg><use href="#ico-chevron"/></svg></div>
+          </div>
+          <div class="check-card-body">
+            <div class="field">
+              <span class="field-label">Короткое название (в приложении)</span>
+              <input class="field-input" data-field="shortTitle" data-id="${check.id}" value="${esc(check.shortTitle || "")}" />
+            </div>
+            <div class="field">
+              <span class="field-label">Полное название (в отчётах)</span>
+              <input class="field-input" data-field="fullTitle" data-id="${check.id}" value="${esc(check.fullTitle || "")}" />
+            </div>
+            <div class="field">
+              <span class="field-label">Нормативная документация</span>
+              <textarea class="field-input" data-field="normativeDocs" data-id="${check.id}">${esc(check.normativeDocs || "")}</textarea>
+            </div>
+          </div>
+        </div>
+      `}).join("");
+
+      wrap.innerHTML = `
+        <div class="panel-header">
+          <div class="panel-title">${esc(set.name)}</div>
+          <div class="panel-actions">
+            <button id="saveSetBtn" class="btn btn-primary" type="button"><svg width="16" height="16"><use href="#ico-save"/></svg> Сохранить</button>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <div class="field">
+            <span class="field-label">Название набора</span>
+            <input id="setNameInput" class="field-input" value="${esc(set.name)}" />
+          </div>
+        </div>
+        <div class="section-label">Проверки (${set.checks.length})</div>
+        <div class="checks-list">${checksHtml || ""}</div>
+        <button type="button" class="add-check-btn" id="addCheckBtn"><svg width="16" height="16"><use href="#ico-plus"/></svg> Добавить проверку</button>
+      `;
+
+      /* Toggle expand */
+      wrap.querySelectorAll("[data-toggle-check]").forEach(h => {
+        h.onclick = (e) => {
+          if (e.target.closest(".check-card-actions") || e.target.closest(".drag-handle")) return;
+          const id = h.dataset.toggleCheck;
+          state.openChecks.has(id) ? state.openChecks.delete(id) : state.openChecks.add(id);
+          renderSetEditor();
+        };
+      });
+
+      /* Move / Delete */
+      wrap.querySelectorAll("[data-up]").forEach(b => b.onclick = (e) => { e.stopPropagation(); const idx = set.checks.findIndex(c=>c.id===b.dataset.up); if(idx>0){[set.checks[idx-1],set.checks[idx]]=[set.checks[idx],set.checks[idx-1]]; renderSetEditor();} });
+      wrap.querySelectorAll("[data-down]").forEach(b => b.onclick = (e) => { e.stopPropagation(); const idx = set.checks.findIndex(c=>c.id===b.dataset.down); if(idx>=0&&idx<set.checks.length-1){[set.checks[idx+1],set.checks[idx]]=[set.checks[idx],set.checks[idx+1]]; renderSetEditor();} });
+      wrap.querySelectorAll("[data-del]").forEach(b => b.onclick = (e) => { e.stopPropagation(); set.checks = set.checks.filter(c=>c.id!==b.dataset.del); state.openChecks.delete(b.dataset.del); renderSetEditor(); renderSetsList(); });
+
+      /* Drag-and-drop */
+      wrap.querySelectorAll(".check-card[data-check-id]").forEach(card => {
+        card.addEventListener("dragstart", () => { dragCheckId = card.dataset.checkId; card.classList.add("dragging"); });
+        card.addEventListener("dragend", () => { dragCheckId = null; card.classList.remove("dragging"); wrap.querySelectorAll(".check-card").forEach(x=>x.classList.remove("drop-target")); });
+        card.addEventListener("dragover", e => { e.preventDefault(); card.classList.add("drop-target"); });
+        card.addEventListener("dragleave", () => card.classList.remove("drop-target"));
+        card.addEventListener("drop", e => {
+          e.preventDefault(); card.classList.remove("drop-target");
+          const tgt = card.dataset.checkId;
+          if (!dragCheckId || dragCheckId === tgt) return;
+          const fi = set.checks.findIndex(x=>x.id===dragCheckId), ti = set.checks.findIndex(x=>x.id===tgt);
+          if (fi<0||ti<0) return;
+          const [m] = set.checks.splice(fi,1); set.checks.splice(ti,0,m);
+          renderSetEditor();
+        });
+      });
+
+      /* Add check */
+      $("addCheckBtn").onclick = () => {
+        const c = { id: genId("c"), shortTitle: "Новая проверка", fullTitle: "", normativeDocs: "" };
+        set.checks.push(c);
+        state.openChecks.add(c.id);
+        renderSetEditor(); renderSetsList();
+      };
+
+      /* Save */
+      $("saveSetBtn").onclick = () => {
+        const name = $("setNameInput").value.trim();
+        if (!name) return toast("Введите название набора", "error");
+        set.name = name;
+        wrap.querySelectorAll("input[data-field], textarea[data-field]").forEach(f => {
+          const ch = set.checks.find(c => c.id === f.dataset.id);
+          if (ch) ch[f.dataset.field] = f.value.trim();
+        });
+        renderSetsList(); renderSetEditor();
+        toast("Набор сохранён");
+      };
+    }
+
+    $("searchSets").oninput = (e) => { state.searchSets = e.target.value; renderSetsList(); };
+    $("addSetBtn").onclick = () => {
+      const s = { id: genId("set"), name: "Новый набор", checks: [] };
+      state.checkSets.push(s);
+      state.selectedSetId = s.id;
+      state.openChecks.clear();
+      renderSetsList(); renderSetEditor();
+      toast("Набор создан");
+    };
+
+    /* ========== Rooms ========== */
+    function renderRoomsList() {
+      const list = $("roomsList");
+      list.innerHTML = "";
+      const q = state.searchRooms.toLowerCase();
+      const filtered = state.rooms.filter(r => !q || r.name.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-tertiary);font-size:13px">${q ? "Ничего не найдено" : "Нет помещений"}</div>`;
+        return;
+      }
+
+      filtered.forEach(room => {
+        const totalChecks = state.finishTypes.reduce((s,f) => s + countChecksForFinish(room, f), 0);
+        const el = document.createElement("div");
+        el.className = "sidebar-item" + (room.id === state.selectedRoomId ? " active" : "");
+        el.innerHTML = `
+          <div class="sidebar-item-icon"><svg width="18" height="18"><use href="#ico-room"/></svg></div>
+          <div class="sidebar-item-content">
+            <div class="sidebar-item-name">${esc(room.name)}</div>
+            <div class="sidebar-item-meta">${totalChecks} проверок по всем типам</div>
+          </div>
+          <button type="button" class="sidebar-item-delete" title="Удалить помещение">&times;</button>
+        `;
+        el.onclick = (e) => {
+          if (e.target.closest(".sidebar-item-delete")) return;
+          state.selectedRoomId = room.id;
+          renderRoomsList(); renderRoomEditor();
+        };
+        el.querySelector(".sidebar-item-delete").onclick = () => {
+          if (!confirm(`Удалить помещение "${room.name}"?`)) return;
+          state.rooms = state.rooms.filter(r => r.id !== room.id);
+          state.standards.forEach(s => { s.roomIds = s.roomIds.filter(id => id !== room.id); });
+          if (state.selectedRoomId === room.id) state.selectedRoomId = state.rooms[0]?.id || null;
+          renderRoomsList(); renderRoomEditor(); renderStandardsList(); renderStandardEditor();
+          toast("Помещение удалено");
+        };
+        list.appendChild(el);
+      });
+    }
+
+    function renderRoomEditor() {
+      const wrap = $("roomEditorWrap");
+      const room = getRoom(state.selectedRoomId);
+
+      if (!room) {
+        wrap.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon"><svg><use href="#ico-room"/></svg></div>
+            <div class="empty-state-title">Выберите помещение</div>
+            <div class="empty-state-text">Выберите помещение из списка слева, чтобы настроить привязку наборов проверок к типу отделки</div>
+          </div>
+        `;
+        return;
+      }
+
+      const getOrderedSets = (finish) => {
+        const sel = room.setByFinish[finish] || [];
+        const selected = sel.map(id => getSet(id)).filter(Boolean);
+        const rest = state.checkSets.filter(s => !sel.includes(s.id));
+        return [...selected, ...rest];
+      };
+
+      const finishRows = state.finishTypes.map(finish => {
+        const selIds = room.setByFinish[finish] || [];
+        const checkCount = countChecksForFinish(room, finish);
+        const chips = getOrderedSets(finish).map(s => {
+          const active = selIds.includes(s.id);
+          return `<div class="set-chip ${active ? "active draggable" : ""}" data-finish="${esc(finish)}" data-set-id="${s.id}" data-chip-active="${active?1:0}" draggable="${active}" role="button" tabindex="0">${active ? '<span class="set-chip-drag">&#8942;&#8942;</span>' : ''}<span>${esc(s.name)}</span></div>`;
+        }).join("");
+
+        return `
+          <div class="finish-row-wrap" data-finish-wrap="${esc(finish)}">
+            <div class="finish-row-inner">
+              <div class="finish-label">${esc(finish)}</div>
+              <div class="finish-chips" data-finish-row="${esc(finish)}">${chips}</div>
+              <div class="finish-actions">
+                <span class="finish-count">${checkCount}</span>
+                <button type="button" class="finish-toggle-preview" data-preview-toggle="${esc(finish)}">
+                  <svg width="14" height="14"><use href="#ico-eye"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="finish-preview" data-preview-content="${esc(finish)}"></div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.innerHTML = `
+        <div class="panel-header">
+          <div class="panel-title">${esc(room.name)}</div>
+          <div class="panel-actions">
+            <button id="saveRoomBtn" class="btn btn-primary" type="button"><svg width="16" height="16"><use href="#ico-save"/></svg> Сохранить</button>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <div class="field">
+            <span class="field-label">Название помещения</span>
+            <input id="roomNameInput" class="field-input" value="${esc(room.name)}" />
+          </div>
+        </div>
+        <div class="section-label">Наборы проверок по типу отделки</div>
+        <div class="finish-table">${finishRows}</div>
+      `;
+
+      /* Chip toggle */
+      wrap.querySelectorAll(".set-chip").forEach(chip => {
+        chip.onclick = () => {
+          const f = chip.dataset.finish, sid = chip.dataset.setId;
+          const sel = room.setByFinish[f] || [];
+          room.setByFinish[f] = sel.includes(sid) ? sel.filter(x=>x!==sid) : [...sel, sid];
+          renderRoomEditor();
+        };
+      });
+
+      /* Preview toggle */
+      wrap.querySelectorAll("[data-preview-toggle]").forEach(btn => {
+        btn.onclick = () => {
+          const finish = btn.dataset.previewToggle;
+          const row = wrap.querySelector(`[data-finish-wrap="${finish}"]`);
+          const isOpen = row.classList.toggle("preview-open");
+          if (isOpen) {
+            const selIds = room.setByFinish[finish] || [];
+            const sets = selIds.map(id=>getSet(id)).filter(Boolean);
+            const unique = new Map();
+            sets.forEach(s => s.checks.forEach(c => unique.set(c.id, c)));
+            const checks = Array.from(unique.values());
+            const content = row.querySelector(`[data-preview-content="${finish}"]`);
+            if (!checks.length) {
+              content.innerHTML = `<div style="padding:10px;color:var(--text-tertiary);font-size:13px">Нет привязанных проверок</div>`;
+            } else {
+              content.innerHTML = `<div class="finish-preview-list">${checks.map(c => `<div class="finish-preview-item"><span>${esc(c.shortTitle)}</span> <span class="finish-preview-doc">${esc(c.normativeDocs||"")}</span></div>`).join("")}</div>`;
+            }
+          }
+        };
+      });
+
+      /* Chip drag-and-drop */
+      wrap.querySelectorAll('.set-chip[data-chip-active="1"]').forEach(chip => {
+        chip.addEventListener("dragstart", e => {
+          dragChipSetId = chip.dataset.setId;
+          dragChipFinish = chip.dataset.finish;
+          chip.classList.add("dragging");
+          if (e.dataTransfer) { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", dragChipSetId); }
+        });
+        chip.addEventListener("dragend", () => { dragChipSetId=null; dragChipFinish=null; chip.classList.remove("dragging"); wrap.querySelectorAll(".set-chip").forEach(x=>x.classList.remove("drop-target")); });
+        chip.addEventListener("dragover", e => { if(chip.dataset.chipActive!=="1") return; e.preventDefault(); chip.classList.add("drop-target"); });
+        chip.addEventListener("dragleave", () => chip.classList.remove("drop-target"));
+        chip.addEventListener("drop", e => {
+          e.preventDefault(); chip.classList.remove("drop-target");
+          const tf = chip.dataset.finish, ts = chip.dataset.setId;
+          if(!dragChipSetId||!dragChipFinish||dragChipFinish!==tf||dragChipSetId===ts) return;
+          const sel = [...(room.setByFinish[tf]||[])];
+          const fi=sel.indexOf(dragChipSetId), ti=sel.indexOf(ts);
+          if(fi<0||ti<0) return;
+          const[m]=sel.splice(fi,1); sel.splice(ti,0,m);
+          room.setByFinish[tf]=sel; renderRoomEditor();
+        });
+      });
+
+      /* Save */
+      $("saveRoomBtn").onclick = () => {
+        const name = $("roomNameInput").value.trim();
+        if (!name) return toast("Введите название помещения", "error");
+        room.name = name;
+        renderRoomsList(); renderRoomEditor(); renderStandardEditor();
+        toast("Помещение сохранено");
+      };
+    }
+
+    $("searchRooms").oninput = (e) => { state.searchRooms = e.target.value; renderRoomsList(); };
+    $("addRoomBtn").onclick = () => {
+      const name = prompt("Название помещения", "Новое помещение");
+      if (!name) return;
+      const sbf = {};
+      state.finishTypes.forEach(f => { sbf[f] = state.checkSets[0] ? [state.checkSets[0].id] : []; });
+      const room = { id: genId("r"), name: name.trim(), setByFinish: sbf };
+      state.rooms.push(room);
+      state.selectedRoomId = room.id;
+      renderRoomsList(); renderRoomEditor();
+      toast("Помещение создано");
+    };
+
+    /* ========== Standards ========== */
+    function renderStandardsList() {
+      const list = $("standardsList");
+      list.innerHTML = "";
+
+      if (!state.standards.length) {
+        list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-tertiary);font-size:13px">Нет стандартов</div>`;
+        return;
+      }
+
+      state.standards.forEach(std => {
+        const el = document.createElement("div");
+        el.className = "sidebar-item" + (std.id === state.selectedStandardId ? " active" : "");
+        el.innerHTML = `
+          <div class="sidebar-item-icon"><svg width="18" height="18"><use href="#ico-standard"/></svg></div>
+          <div class="sidebar-item-content">
+            <div class="sidebar-item-name">${esc(std.name)}</div>
+            <div class="sidebar-item-meta">${std.roomIds.length} из ${state.rooms.length} помещений</div>
+          </div>
+          <button type="button" class="sidebar-item-delete" title="Удалить стандарт">&times;</button>
+        `;
+        el.onclick = (e) => {
+          if (e.target.closest(".sidebar-item-delete")) return;
+          state.selectedStandardId = std.id;
+          renderStandardsList(); renderStandardEditor();
+        };
+        el.querySelector(".sidebar-item-delete").onclick = () => {
+          if (!confirm(`Удалить стандарт "${std.name}"?`)) return;
+          state.standards = state.standards.filter(s => s.id !== std.id);
+          if (state.selectedStandardId === std.id) state.selectedStandardId = state.standards[0]?.id || null;
+          renderStandardsList(); renderStandardEditor();
+          toast("Стандарт удалён");
+        };
+        list.appendChild(el);
+      });
+    }
+
+    function renderStandardEditor() {
+      const wrap = $("standardEditorWrap");
+      const std = getStandard(state.selectedStandardId);
+
+      if (!std) {
+        wrap.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon"><svg><use href="#ico-standard"/></svg></div>
+            <div class="empty-state-title">Выберите стандарт</div>
+            <div class="empty-state-text">Стандарт — это именованный набор помещений. Выберите из списка или создайте новый</div>
+          </div>
+        `;
+        return;
+      }
+
+      const roomCards = state.rooms.map(room => {
+        const included = std.roomIds.includes(room.id);
+        const finishSummary = state.finishTypes.map(f => {
+          const ids = room.setByFinish[f] || [];
+          return `${f}: ${ids.length} наб.`;
+        }).join(" / ");
+
+        const setTags = [...new Set(state.finishTypes.flatMap(f => room.setByFinish[f]||[]))].slice(0, 4).map(id => {
+          const s = getSet(id);
+          return s ? `<span class="std-room-set-tag">${esc(s.name)}</span>` : "";
+        }).join("");
+
+        return `
+          <div class="std-room-card ${included ? "included" : ""}" data-std-room="${room.id}">
+            <div class="std-room-top">
+              <span class="std-room-name">${esc(room.name)}</span>
+              <div class="std-room-toggle"></div>
+            </div>
+            <div class="std-room-sets">${setTags}</div>
+            <div class="std-room-finish-info">${esc(finishSummary)}</div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.innerHTML = `
+        <div class="panel-header">
+          <div class="panel-title">${esc(std.name)}</div>
+          <div class="panel-actions">
+            <button id="saveStdBtn" class="btn btn-primary" type="button"><svg width="16" height="16"><use href="#ico-save"/></svg> Сохранить</button>
+          </div>
+        </div>
+        <div class="meta-bar">
+          <div class="field">
+            <span class="field-label">Название стандарта</span>
+            <input id="stdNameInput" class="field-input" value="${esc(std.name)}" />
+          </div>
+        </div>
+        <div class="flex-row" style="justify-content:space-between">
+          <div class="section-label">Помещения в стандарте (${std.roomIds.length} из ${state.rooms.length})</div>
+          ${state.rooms.length ? `<button type="button" class="btn btn-sm btn-ghost" id="toggleAllRooms">${std.roomIds.length === state.rooms.length ? "Снять все" : "Выбрать все"}</button>` : ""}
+        </div>
+        ${state.rooms.length
+          ? `<div class="std-rooms-grid">${roomCards}</div>`
+          : `<div style="padding:20px;text-align:center;color:var(--text-tertiary);font-size:13px">Создайте помещения во вкладке «Помещения»</div>`
+        }
+      `;
+
+      /* Toggle rooms */
+      wrap.querySelectorAll("[data-std-room]").forEach(card => {
+        card.onclick = () => {
+          const rid = card.dataset.stdRoom;
+          std.roomIds = std.roomIds.includes(rid) ? std.roomIds.filter(x=>x!==rid) : [...std.roomIds, rid];
+          renderStandardEditor(); renderStandardsList();
+        };
+      });
+
+      /* Toggle all */
+      const toggleBtn = $("toggleAllRooms");
+      if (toggleBtn) {
+        toggleBtn.onclick = () => {
+          std.roomIds = std.roomIds.length === state.rooms.length ? [] : state.rooms.map(r=>r.id);
+          renderStandardEditor(); renderStandardsList();
+        };
+      }
+
+      /* Save */
+      $("saveStdBtn").onclick = () => {
+        const name = $("stdNameInput").value.trim();
+        if (!name) return toast("Введите название стандарта", "error");
+        std.name = name;
+        renderStandardsList(); renderStandardEditor();
+        toast("Стандарт сохранён");
+      };
+    }
+
+    $("addStandardBtn").onclick = () => {
+      const s = { id: genId("std"), name: "Новый стандарт", roomIds: [] };
+      state.standards.push(s);
+      state.selectedStandardId = s.id;
+      renderStandardsList(); renderStandardEditor();
+      toast("Стандарт создан");
+    };
+
+    /* ========== Init ========== */
+    openTab("sets");
+    renderSetsList(); renderSetEditor();
+    renderRoomsList(); renderRoomEditor();
+    renderStandardsList(); renderStandardEditor();
+  </script>
+</body>
+</html>
